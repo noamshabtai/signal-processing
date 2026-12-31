@@ -20,8 +20,7 @@ def _expand_sweep(node):
 
 
 def _collect_dictionary_permutations(node):
-    keys, values = zip(*node.items())
-    return [dict(zip(keys, permutation)) for permutation in itertools.product(*values)] if node else ([], [])
+    return [dict(zip(node, permutation)) for permutation in itertools.product(*node.values())]
 
 
 def _has_sweep(node):
