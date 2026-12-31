@@ -1,38 +1,22 @@
 base:
   output_dir: output
-  log_file: log.txt
+  buffer:
+    buffer_size: 1024
 cases:
-  - name: case1
-    fs: 16e3
+  - name: sweep
     sweep:
       input_file:
-        - input1.bin
-        - input2.bin
-    module1:
-      buffer_size: 1024
+        - a.bin
+        - b.bin
+    buffer:
       sweep:
         step_size:
           - 128
           - 512
-
-  - name: case2
-    fs: 44.1e3
-    sweep:
-      input_file:
-        - input3.bin
-    metadata:
-      author: noam
-      version: 1
-    module2:
-      other_param: some_value
-      sweep:
-        factor:
-          - 1.5
-          - 2.0
-
-  - name: case3
-    output_dir: custom_output
-    sweep:
-      mode:
-        - fast
-        - slow
+  - name: override
+    output_dir: large
+    buffer:
+      buffer_size: 4096
+      step_size: 128
+  - name: empty
+    metadata: {}
